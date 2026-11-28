@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Feedback | Eric's Homework</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}
+.stars{display:flex;gap:10px;flex-wrap:wrap}
+.stars .option{padding:9px 13px;border:1px solid #dbe3ec;border-radius:8px;background:#fff}
+.stars .option:has(input:checked){background:#dbeafe;border-color:#2563eb}
+.stars .option span{color:#ca8a04;font-size:19px;letter-spacing:1px}
+.req{color:#b91c1c}
+@media(max-width:520px){.stars{flex-direction:column;align-items:flex-start}}
+</style>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../index.html#week13">← Week 13</a></header>
+<h1>Course Feedback</h1>
+<div id="root"><p>Loading...</p></div>
+</main>
+<script>
+const h=React.createElement;
+const {useState}=React;
+const TOPICS=['HTML','CSS','JavaScript','Git','React'];
+const EMPTY={name:'',studentId:'',rating:'',topics:[],comments:''};
+function CourseFeedback(){
+  const [form,setForm]=useState({...EMPTY});
+  const [touched,setTouched]=useState({});
+  const [submitted,setSubmitted]=useState('');
+  function update(name,value){
+    setForm(previous=>({...previous,[name]:value}));
+    if(submitted)setSubmitted('');
+  }
+  function toggleTopic(topic){
+    setForm(previous=>({...previous,topics:previous.topics.includes(topic)
+      ?previous.topics.filter(x=>x!==topic):[...previous.topics,topic]}));
+  }
+  function touch(name){setTouched(previous=>({...previous,[name]:true}));}
+  const nameError=!form.name.trim()?'Student Name is required.':'';
+  const idError=!/^\d{8}$/.test(form.studentId)?'Student ID must be exactly 8 digits.':'';
+  const ratingError=!form.rating?'Please choose a rating.':'';
+  const valid=!nameError&&!idError&&!ratingError;
+  function submit(event){
+    event.preventDefault();
+    setTouched({name:true,studentId:true,rating:true});
+    if(!valid)return;
+    const feedback={...form, name:form.name.trim()};
+    console.log('Course Feedback (demo):',feedback);
+    setSubmitted(feedback.name);
+  }
+  if(submitted)return h('section',{className:'panel'},
+    h('h2',null,'Thank you, '+submitted+'!'),
+    h('p',{className:'message success',role:'status'},'Your feedback form is complete.'),
+    h('p',{className:'help'},'This is a class demo. Your answers are not sent to a server.'),
+    h('div',{className:'actions'},h('button',{type:'button',className:'btn',onClick:()=>{setForm({...EMPTY});setTouched({});setSubmitted('');}},'Send another response'))
+  );
+  return h('section',{className:'panel'},
+    h('h2',null,'Share your course feedback'),
+    h('p',{className:'muted'},'Fields marked with * are required.'),
+    h('form',{onSubmit:submit,noValidate:true},
+      h('div',{className:'field'},
+        h('label',{className:'field-label',htmlFor:'student-name'},'Student Name *'),
+        h('input',{id:'student-name',type:'text',value:form.name,autoComplete:'name',
+          onChange:e=>update('name',e.target.value),onBlur:()=>touch('name'),
+          'aria-invalid':Boolean(touched.name&&nameError),
+          'aria-describedby':touched.name&&nameError?'student-name-error':undefined,
+          placeholder:'Enter your name'}),
+        touched.name&&nameError?h('p',{id:'student-name-error',className:'error',role:'alert'},nameError):null
+      ),
+      h('div',{className:'field'},
+        h('label',{className:'field-label',htmlFor:'student-id'},'Student ID *'),
+        h('input',{id:'student-id',type:'number',inputMode:'numeric',min:0,step:1,
+          value:form.studentId,placeholder:'8 digits',
+          onChange:e=>update('studentId',e.target.value.replace(/\D/g,'').slice(0,8)),
+          onBlur:()=>touch('studentId'),
+          'aria-invalid':Boolean(touched.studentId&&idError),
+          'aria-describedby':touched.studentId&&idError?'student-id-error':'student-id-help'}),
+        h('p',{id:'student-id-help',className:'help'},'Please enter exactly 8 digits.'),
+        touched.studentId&&idError?h('p',{id:'student-id-error',className:'error',role:'alert'},idError):null
+      ),
+      h('fieldset',null,
+        h('legend',null,'Rating *'),
+        h('div',{className:'stars'},[5,4,3].map(n=>
+          h('label',{className:'option',key:n},
+            h('input',{type:'radio',name:'rating',value:String(n),checked:form.rating===String(n),onChange:e=>update('rating',e.target.value)}),
+            h('span',{'aria-hidden':'true'},'★'.repeat(n)),
+            h('span',{className:'visually-hidden'},n+' stars')
+          )
+        )),
+        touched.rating&&ratingError?h('p',{className:'error',role:'alert'},ratingError):null
+      ),
+      h('fieldset',null,
+        h('legend',null,'Topics Covered Well (optional)'),
+        h('div',{className:'topics'},TOPICS.map(topic=>
+          h('label',{className:'option',key:topic},
+            h('input',{type:'checkbox',checked:form.topics.includes(topic),onChange:()=>toggleTopic(topic)}),topic
+          )
+        ))
+      ),
+      h('div',{className:'field'},
+        h('label',{className:'field-label',htmlFor:'course-comments'},'Comments (optional)'),
+        h('textarea',{id:'course-comments',rows:6,maxLength:300,value:form.comments,
+          onChange:e=>update('comments',e.target.value),placeholder:'What was good? What could be better?'}),
+        h('div',{className:'counter','aria-live':'polite'},h('span',null,'Live character count'),h('strong',null,Array.from(form.comments).length+' / 300')),
+        h('div',{className:'progress-track',role:'progressbar','aria-label':'Comments characters used',
+          'aria-valuenow':Array.from(form.comments).length,'aria-valuemin':0,'aria-valuemax':300},
+          h('div',{className:'progress-fill',style:{width:(Array.from(form.comments).length/300*100)+'%'}}))
+      ),
+      h('div',{className:'actions'},h('button',{className:'btn',type:'submit',disabled:!valid},'Submit Feedback')),
+      !valid?h('p',{className:'help',role:'status'},'Enter your name, an 8-digit Student ID, and a rating to enable Submit.'):null
+    ),
+    h('p',{className:'help'},'Demo only — the form does not store or send your answers to a server.')
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(CourseFeedback));
+</script>
+</body>
+</html>
