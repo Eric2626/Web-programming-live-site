@@ -386,67 +386,13 @@ function StudentProfileEditor(){
   </div>;
 }
 
-function App(){
-  const ids=TASKS.map(t=>t.id);
-  const currentFromHash=()=>ids.includes(window.location.hash.slice(1))?window.location.hash.slice(1):TASKS[0].id;
-  const [active,setActive]=useState(currentFromHash);
-  useEffect(()=>{
-    function hashChanged(){setActive(currentFromHash());}
-    window.addEventListener('hashchange',hashChanged);
-    return ()=>window.removeEventListener('hashchange',hashChanged);
-  },[]);
-  const item=TASKS.find(task=>task.id===active)||TASKS[0];
-  function choose(id){
-    if(window.location.hash==='#'+id)setActive(id);
-    else window.location.hash=id;
-  }
-  function renderTask(){
-    switch(active){
-      case 'character-counter': return <CharacterCounter/>;
-      case 'contact-form': return <ContactForm/>;
-      case 'skills-checklist': return <SkillsChecklist/>;
-      case 'registration-wizard': return <MultiStepRegistration/>;
-      case 'profile-editor': return <StudentProfileEditor/>;
-      default: return <CharacterCounter/>;
-    }
-  }
-  return <>
-    <nav className="topbar" aria-label="Course site">
-      <a className="logo" href="../index.html#week13">ERIC<span> / WEB PROGRAMMING</span></a>
-      <a className="backlink" href="../index.html#week13">← All homework</a>
-    </nav>
-    <header className="header">
-      <div className="eyebrow">Gachon University · Week 13 Monday</div>
-      <h1>React Forms &amp; Controlled Components</h1>
-      <p>Study Guide exercises, a three-step registration challenge, and a student profile homework. Select a task on the left to try it here.</p>
-    </header>
-    <div className="layout">
-      <aside className="sidebar">
-        <h2>Exercises</h2>
-        <p className="nav-group">Study Guide</p>
-        <div className="task-nav">{TASKS.slice(0,3).map(task=>
-          <button type="button" key={task.id} className="task-tab" aria-current={task.id===active?'page':undefined} onClick={()=>choose(task.id)}>
-            <span className="task-index">{task.number}</span>
-            <span><span className="task-label">{task.title}</span><span className="task-note">{task.note}</span></span>
-          </button>)}</div>
-        <p className="nav-group">Challenge &amp; Homework</p>
-        <div className="task-nav">{TASKS.slice(3).map(task=>
-          <button type="button" key={task.id} className="task-tab" aria-current={task.id===active?'page':undefined} onClick={()=>choose(task.id)}>
-            <span className="task-index">{task.number}</span>
-            <span><span className="task-label">{task.title}</span><span className="task-note">{task.note}</span></span>
-          </button>)}</div>
-        <div className="sidebar-foot">5 React tasks · All work runs here on this page. No new tabs required.</div>
-      </aside>
-      <main className="workspace" id="task-workspace">
-        <div className="workspace-head">
-          <div><div className="eyebrow">{item.note}</div><h2>{item.title}</h2>
-            <p>{item.kind==='Practice'?'Controlled inputs and live React state.':item.kind==='Challenge'?'A complete 3-step React registration wizard.':'Student information with validation and live profile preview.'}</p>
-          </div>
-          <span className={'badge '+item.kind.toLowerCase()}>{item.kind}</span>
-        </div>
-        {renderTask()}
-      </main>
-    </div>
-  </>;
-}
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+
+const singleTaskId = window.WEEK13_TASK_ID || 'character-counter';
+const singleTask = {
+  'character-counter': CharacterCounter,
+  'contact-form': ContactForm,
+  'skills-checklist': SkillsChecklist,
+  'registration-wizard': MultiStepRegistration,
+  'profile-editor': StudentProfileEditor
+}[singleTaskId] || CharacterCounter;
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(singleTask));
