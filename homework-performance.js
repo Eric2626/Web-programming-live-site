@@ -3,7 +3,7 @@ var githubURL =
 
     var homework = [];
 
-    for (var i = 1; i <= 12; i++) {
+    for (var i = 1; i <= 13; i++) {
       homework[i] = [];
     }
 
@@ -134,12 +134,15 @@ var githubURL =
       "week12_1/run-on-change.html"
     ];
 
+    // Week 13 Monday: one React workspace with 3 practice tasks, a challenge, and homework.
+    homework[13] = ["week13/index.html"];
+
     var currentWeek = 2;
     var currentFile = "";
     var viewNumber = 0;
 
     // Display Week 9_2 between Week 9 and Week 10.
-    var weekTabs = [1, 2, 3, 4, 5, 6, 7, 8, 9, "9_2", 10, 11, 12, "12_1"];
+    var weekTabs = [1, 2, 3, 4, 5, 6, 7, 8, 9, "9_2", 10, 11, 12, "12_1", 13];
     weekTabs.forEach(function (week) {
       var button = document.createElement("button");
       button.textContent = week === "12_1" ? "Week 12_2" : (Number(week) === 12 ? "week12" : "Week " + week);
@@ -208,7 +211,8 @@ var githubURL =
         "week12_1/live-clock.html": "Live Clock",
         "week12_1/theme-toggle.html": "Theme Toggle",
         "week12_1/run-once.html": "useEffect Run Once",
-        "week12_1/run-on-change.html": "useEffect Run on Change"
+        "week12_1/run-on-change.html": "useEffect Run on Change",
+        "week13/index.html": "React Forms — Study Guide, Challenge & Homework (5 Tasks)"
       };
       if (labels[file]) return labels[file];
       var parts = file.split("/");
@@ -299,9 +303,9 @@ var githubURL =
         // has been uploaded to this published repository.
         var siteLink = document.createElement("a");
         siteLink.className = "site-link";
-        siteLink.textContent = "Open Website";
+        siteLink.textContent = file === "week13/index.html" ? "Open React Forms Lab" : "Open Website";
         siteLink.href = getFileURL(homework[week][i]) + (homework[week][i] === "week12_1/stopwatch.html" ? "?v=2" : "");
-        siteLink.target = "_blank";
+        siteLink.target = file === "week13/index.html" ? "_self" : "_blank";
         siteLink.rel = "noopener noreferrer";
         siteLink.setAttribute("aria-label", "Open website for " + getTitle(homework[week][i]));
 
