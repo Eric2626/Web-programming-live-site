@@ -317,9 +317,11 @@ function StudentProfileEditor(){
   const bioCount=Array.from(form.bio).length;
   return <div>
     <div className="panel">
-      <h3>Student Profile Editor</h3>
-      <p className="muted">Complete all required fields and submit to see your profile card.</p>
       <form onSubmit={submit} noValidate>
+        <Field id="profile-photo" label="Photo *" error={errors.photo} help="Choose a photo from your computer. It will be previewed in the page.">
+          <input id="profile-photo" ref={fileRef} type="file" accept="image/*" onChange={updatePhoto} {...described('profile-photo',errors.photo)}/>
+        </Field>
+        {photoUrl && <div className="actions"><img className="photo-preview" src={photoUrl} alt="Selected profile preview"/><span className="muted">{photo.name}</span></div>}
         <Field id="profile-name" label="Full name *" error={errors.name}>
           <input id="profile-name" name="name" value={form.name} onChange={change} autoComplete="name" {...described('profile-name',errors.name)}/>
         </Field>
@@ -347,10 +349,6 @@ function StudentProfileEditor(){
         </Field>
         <p className="counter" aria-live="polite"><span>Live bio count</span><strong>{bioCount} / 200</strong></p>
         <div className="progress-track"><div className="progress-fill" style={{width:bioCount/2+'%'}} /></div>
-        <Field id="profile-photo" label="Photo *" error={errors.photo} help="Choose a photo from your computer. It will be previewed in the page.">
-          <input id="profile-photo" ref={fileRef} type="file" accept="image/*" onChange={updatePhoto} {...described('profile-photo',errors.photo)}/>
-        </Field>
-        {photoUrl && <div className="actions"><img className="photo-preview" src={photoUrl} alt="Selected profile preview"/><span className="muted">{photo.name}</span></div>}
         <fieldset>
           <legend>Skills tags (optional bonus)</legend>
           <label className="field-label" htmlFor="skill-tag">Type a skill and press Enter to add it.</label>
