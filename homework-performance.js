@@ -135,7 +135,13 @@ var githubURL =
     ];
 
     // Week 13 Monday: one React workspace with 3 practice tasks, a challenge, and homework.
-    homework[13] = ["week13/index.html"];
+    homework[13] = [
+      "week13/character-counter.html",
+      "week13/contact-form.html",
+      "week13/skills-checklist.html",
+      "week13/registration-wizard.html",
+      "week13/student-profile-editor.html"
+    ];
 
     var currentWeek = 2;
     var currentFile = "";
@@ -212,7 +218,11 @@ var githubURL =
         "week12_1/theme-toggle.html": "Theme Toggle",
         "week12_1/run-once.html": "useEffect Run Once",
         "week12_1/run-on-change.html": "useEffect Run on Change",
-        "week13/index.html": "React Forms — Study Guide, Challenge & Homework (5 Tasks)"
+        "week13/character-counter.html": "Practice 1 – Live Character Counter",
+        "week13/contact-form.html": "Practice 2 – Contact Form with Validation",
+        "week13/skills-checklist.html": "Practice 3 – Skills Checklist with Counter",
+        "week13/registration-wizard.html": "Code Challenge – Multi-Step Registration",
+        "week13/student-profile-editor.html": "Homework – Student Profile Editor"
       };
       if (labels[file]) return labels[file];
       var parts = file.split("/");
@@ -303,9 +313,9 @@ var githubURL =
         // has been uploaded to this published repository.
         var siteLink = document.createElement("a");
         siteLink.className = "site-link";
-        siteLink.textContent = file === "week13/index.html" ? "Open React Forms Lab" : "Open Website";
+        siteLink.textContent = "Open Website";
         siteLink.href = getFileURL(homework[week][i]) + (homework[week][i] === "week12_1/stopwatch.html" ? "?v=2" : "");
-        siteLink.target = file === "week13/index.html" ? "_self" : "_blank";
+        siteLink.target = "_blank";
         siteLink.rel = "noopener noreferrer";
         siteLink.setAttribute("aria-label", "Open website for " + getTitle(homework[week][i]));
 
@@ -444,5 +454,5 @@ var githubURL =
       document.getElementById("previewCodeButton").disabled = true;
     }
 
-    var requestedWeek = /^#week(9_2|12_1|10|11|12|[1-9])$/i.exec(window.location.hash);
+    var requestedWeek = /^#week(9_2|12_1|10|11|12|13|[1-9])$/i.exec(window.location.hash);
     showWeek(requestedWeek ? (requestedWeek[1].includes("_") ? requestedWeek[1] : Number(requestedWeek[1])) : 2);
