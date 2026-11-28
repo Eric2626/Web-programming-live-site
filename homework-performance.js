@@ -314,7 +314,7 @@ var githubURL =
         var siteLink = document.createElement("a");
         siteLink.className = "site-link";
         siteLink.textContent = "Open Website";
-        siteLink.href = getFileURL(homework[week][i]) + (homework[week][i] === "week12_1/stopwatch.html" ? "?v=2" : "");
+        siteLink.href = getFileURL(homework[week][i]) + (week === 13 ? "?v=3" : (homework[week][i] === "week12_1/stopwatch.html" ? "?v=2" : ""));
         siteLink.target = "_blank";
         siteLink.rel = "noopener noreferrer";
         siteLink.setAttribute("aria-label", "Open website for " + getTitle(homework[week][i]));
