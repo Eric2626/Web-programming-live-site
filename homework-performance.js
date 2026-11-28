@@ -218,11 +218,11 @@ var githubURL =
         "week12_1/theme-toggle.html": "Theme Toggle",
         "week12_1/run-once.html": "useEffect Run Once",
         "week12_1/run-on-change.html": "useEffect Run on Change",
-        "week13/character-counter.html": "Practice 1 – Live Character Counter",
-        "week13/contact-form.html": "Practice 2 – Contact Form with Validation",
-        "week13/skills-checklist.html": "Practice 3 – Skills Checklist with Counter",
-        "week13/registration-wizard.html": "Code Challenge – Multi-Step Registration",
-        "week13/student-profile-editor.html": "Homework – Student Profile Editor"
+        "week13/character-counter.html": "Live Character Counter",
+        "week13/contact-form.html": "Contact Form with Validation",
+        "week13/skills-checklist.html": "Skills Checklist with Counter",
+        "week13/registration-wizard.html": "Multi-Step Registration",
+        "week13/student-profile-editor.html": "Student Profile Editor"
       };
       if (labels[file]) return labels[file];
       var parts = file.split("/");
