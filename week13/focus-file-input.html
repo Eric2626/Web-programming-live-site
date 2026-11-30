@@ -32,8 +32,6 @@ function FocusAndFile(){
   setFileInfo(null);
  }
  return e('section',{className:'panel'},
-  e('h3',null,'Focus an Input with useRef'),
-  e('p',{className:'muted'},'The button can focus the input without changing React state.'),
   e('div',{className:'field'},
    e('label',{className:'field-label',htmlFor:'focus-search'},'Search'),
    e('input',{id:'focus-search',ref:searchRef,type:'search',placeholder:'Type a search here'})
