@@ -141,7 +141,9 @@ var githubURL =
       "week13/skills-checklist.html",
       "week13/registration-wizard.html",
       "week13/student-profile-editor.html",
-      "week13/course-feedback.html"
+      "week13/course-feedback.html",
+      "week13/controlled-input.html",
+      "week13/focus-file-input.html"
     ];
 
     var currentWeek = 2;
@@ -224,7 +226,9 @@ var githubURL =
         "week13/skills-checklist.html": "Skills Checklist with Counter",
         "week13/registration-wizard.html": "Multi-Step Registration",
         "week13/student-profile-editor.html": "Student Profile Editor",
-        "week13/course-feedback.html": "Course Feedback"
+        "week13/course-feedback.html": "Course Feedback",
+        "week13/controlled-input.html": "Controlled Search Bar",
+        "week13/focus-file-input.html": "Focus & File Input"
       };
       if (labels[file]) return labels[file];
       var parts = file.split("/");
