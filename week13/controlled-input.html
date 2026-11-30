@@ -22,8 +22,6 @@ function SearchBar(){
  const [agree,setAgree]=useState(false);
  const [bio,setBio]=useState('');
  return e('section',{className:'panel'},
-  e('h3',null,'Controlled Text Input'),
-  e('p',{className:'muted'},'What you type is saved in React state and shown right away.'),
   e('div',{className:'field'},
    e('label',{htmlFor:'search',className:'field-label'},'Search text'),
    e('input',{id:'search',type:'text',value:query,maxLength:100,placeholder:'Try typing React...',onChange:event=>setQuery(event.target.value)})
