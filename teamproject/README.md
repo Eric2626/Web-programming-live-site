@@ -23,6 +23,10 @@ A match earns 100 points plus 25 for each consecutive previous match, capped at 
 
 The rules live in `engine.mjs`, and `game.mjs` handles the controls, timers, and card rendering. `index.html` defines the board and scoreboard. `portfolio-theme.css` defines the shared black-and-red visual style. Two matching cards update the score immediately. A mismatch temporarily locks the board until `settle()` hides the cards. Restart clears the previous timers before starting a round.
 
+## Online Duel
+
+Open [Live Duel](online.html), create a room, and share the invite link with your opponent. The [backend guide](backend/README.md) covers the team’s shared Convex service and the local SQLite demo.
+
 ## Floodline
 
 Cross the rooftops to the evacuation tram, drain the pump station, and signal a rescue helicopter from the broadcast tower. Play Story to unlock the chapters in order. Replay an unlocked chapter in Time Trial to improve its record. Chapter unlocks and records are saved in the current browser.
