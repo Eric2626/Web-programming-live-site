@@ -9,7 +9,11 @@
   <link rel="stylesheet" href="rooms.css">
   <script type="module">
     if (location.hostname.endsWith('.github.io') && !document.documentElement.dataset.apiOrigin) {
-      location.replace(new URL('online.html' + location.search + location.hash, location.href));
+      const game = new URL('index.html', location.href);
+      const code = new URLSearchParams(location.search).get('room');
+      if (code) game.searchParams.set('room', code);
+      game.hash = code ? 'join' : 'online';
+      location.replace(game.href);
     } else {
       await import('./rooms.mjs');
     }
@@ -18,10 +22,10 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="brand" href="https://sudip09-sys.github.io/WebProgramming/teamproject/arcade.html"><span aria-hidden="true">✦</span> Memory Match Arcade</a>
+    <a class="brand" href="https://eric2626.github.io/Web-programming-live-site/teamproject/arcade.html"><span aria-hidden="true">✦</span> Memory Match Arcade</a>
     <nav aria-label="Online play">
       <a href="#results">Recent matches</a>
-      <a href="backend/README.md">Backend source</a>
+      <a href="https://github.com/eric2626/Web-programming-live-site/tree/main/teamproject/backend">Backend source</a>
     </nav>
   </header>
   <main id="main" class="subpage">

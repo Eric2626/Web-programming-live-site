@@ -1,8 +1,6 @@
 # Memory Match Online Backend
 
-This repository integrates the shared Team 14 backend from [Sudip Sah’s project repository](https://github.com/sudip09-sys/WebProgramming/tree/f6c36b424d0edc3857f643be1b74eabb9c8fcaef/teamproject/backend). The Live Duel page uses the team's existing Convex deployment.
-
-[Play Team 14’s Live Duel](https://eric2626.github.io/Web-programming-live-site/teamproject/online.html) from two devices. The public arcade connects to Convex. A standalone Node.js and SQLite version is also available for local development.
+[Play Team 14’s Live Duel](https://eric2626.github.io/Web-programming-live-site/teamproject/index.html#online) from two devices. The public arcade connects to Convex. A standalone Node.js and SQLite version is also available for local development.
 
 ## Live Duel with Convex
 
@@ -16,6 +14,7 @@ When two cards do not match, a scheduled mutation turns them face down and passe
 | [`convex/rooms.ts`](convex/rooms.ts) | Room sessions, move validation, turn scheduling, results and rematches |
 | [`convex/values.ts`](convex/values.ts) | Shared validators for state and public responses |
 | [`../online.mjs`](../online.mjs) | Live subscriptions, invite links and board rendering |
+| [`../vendor/`](../vendor/) | Browser client distributed with the pinned Convex package, including its license |
 | [`convex.test.ts`](convex.test.ts) | Two-player test covering a full round and rematch |
 
 From `teamproject/backend`, install dependencies and run the checks:
@@ -26,12 +25,9 @@ npm run convex:typecheck
 npm run test:convex
 ```
 
-### Publish Live Duel
+### Shared deployment
 
-1. In your [Convex dashboard](https://dashboard.convex.dev/), select the production deployment for Memory Match. Generate a deploy key under **Settings → Deploy Keys**.
-2. Store the key in the GitHub repository's **Settings → Secrets and variables → Actions** as the repository secret `CONVEX_DEPLOY_KEY`.
-3. From this directory, run `npm run convex:typecheck`, `npm run test:convex`, and `npm run convex:deploy` with `CONVEX_DEPLOY_KEY` set for your deployment.
-4. Use the public Convex URL from the deployment output in [`../online-config.mjs`](../online-config.mjs). GitHub Pages serves [`../online.html`](../online.html). Only the public URL belongs in the browser configuration.
+All four team sites use one production Convex deployment. Players on different sites can join the same room by code. Each site stores its public endpoint in [`../online-config.mjs`](../online-config.mjs). Backend changes are published through the [team deployment workflow](https://github.com/sudip09-sys/WebProgramming/actions/workflows/convex-live-duel.yml).
 
 ## Run the local SQLite demo
 
