@@ -29,7 +29,7 @@
         )
       ),
       e(Routes,null,
-        e(Route,{path:"/",element:e(Box,{title:"Home"})}),
+        e(Route,{path:"/",element:null}),
         e(Route,{path:"/profile",element:e(Box,{title:"Profile"})}),
         e(Route,{path:"*",element:e(Box,{title:"Page not found"})})
       )
@@ -49,7 +49,7 @@
         e(Link,{to:"/products/15/reviews/3"},"Product 15 · Review 3")
       ),
       e(Routes,null,
-        e(Route,{path:"/",element:e(Box,{title:"Review Details"})}),
+        e(Route,{path:"/",element:null}),
         e(Route,{path:"/products/:productId/reviews/:reviewId",element:e(Review)}),
         e(Route,{path:"*",element:e(Box,{title:"Review not found"})})
       )
