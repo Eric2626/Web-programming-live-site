@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const h=React.createElement;
-  const {HashRouter,Routes,Route,Link,NavLink,Outlet,useParams,useNavigate}=ReactRouterDOM;
+  const {HashRouter,Routes,Route,Link,NavLink,Outlet,useParams,useNavigate,useSearchParams}=ReactRouterDOM;
   const courses=window.WEEK13_COURSES;
   const root=document.getElementById("app");
 
@@ -39,7 +39,6 @@
       h(Link,{to:"/courses/"+course.id,"aria-label":"Details for "+course.title},
         h("img",{src:course.image,alt:course.imageAlt,loading:"lazy",width:640,height:360})
       ),
-      h("a",{className:"photo-credit",href:course.photoPage,target:"_blank",rel:"noopener noreferrer"},"Photo: "+course.photoBy+" / Unsplash"),
       h("div",{className:"course-card-content"},
         h("div",{className:"course-meta"},
           h("span",{className:"tag"},course.category),
@@ -47,9 +46,9 @@
         ),
         h("h3",null,course.title),
         h("p",null,course.description),
-        h("p",{className:"instructor"},course.instructor),
         h("div",{className:"actions"},
-          h(Link,{className:"btn",to:"/courses/"+course.id},"View Details")
+          h(Link,{className:"btn",to:"/courses/"+course.id},"View Details"),
+          h(Link,{className:"btn secondary",to:"/courses/"+course.id+"?apply=true"},"Apply Course")
         )
       )
     );
@@ -98,6 +97,9 @@
   function CourseDetail(){
     const {id}=useParams();
     const navigate=useNavigate();
+    const [searchParams]=useSearchParams();
+    const [showApplyForm,setShowApplyForm]=React.useState(searchParams.get("apply")==="true");
+    const [applicationSent,setApplicationSent]=React.useState(false);
     const course=courses.find(c=>c.id===id);
     if(!course){
       return h("section",{className:"panel not-found"},
@@ -112,14 +114,12 @@
       h("div",{className:"panel detail"},
         h("div",{className:"detail-photo"},
           h("img",{src:course.image,alt:course.imageAlt,width:640,height:360}),
-          h("a",{className:"photo-credit",href:course.photoPage,target:"_blank",rel:"noopener noreferrer"},"Photo: "+course.photoBy+" / Unsplash")
         ),
         h("div",null,
           h("span",{className:"eyebrow"},course.category),
           h("h1",null,course.title),
           h("div",{className:"info-row"},
-            h("span",{className:"tag"},course.credits+" credits"),
-            h("span",{className:"instructor"},"Instructor: "+course.instructor)
+            h("span",{className:"tag"},course.credits+" credits")
           ),
           h("p",null,course.overview),
           h("h2",null,"Topics"),
@@ -127,8 +127,21 @@
             ...course.topics.map(topic=>h("li",{key:topic,className:"tag"},topic))
           ),
           h("div",{className:"actions"},
+            h("button",{type:"button",className:"btn",onClick:()=>{setShowApplyForm(value=>!value);setApplicationSent(false);}},showApplyForm?"Close Application":"Apply Course"),
             h("button",{type:"button",className:"secondary",onClick:()=>navigate(-1)},"← Back")
-          )
+          ),
+          showApplyForm ? h("form",{className:"apply-form",onSubmit:event=>{event.preventDefault();setApplicationSent(true);}},
+            h("h2",null,"Course Application"),
+            h("p",null,"Enter your details to complete this demo application."),
+            h("label",{htmlFor:"apply-full-name"},"Full Name"),
+            h("input",{id:"apply-full-name",name:"fullName",type:"text",autoComplete:"name",required:true,placeholder:"Your full name"}),
+            h("label",{htmlFor:"apply-email"},"Email"),
+            h("input",{id:"apply-email",name:"email",type:"email",autoComplete:"email",required:true,placeholder:"you@example.com"}),
+            h("label",{htmlFor:"apply-student-id"},"Student ID"),
+            h("input",{id:"apply-student-id",name:"studentId",type:"text",placeholder:"Your student ID"}),
+            h("button",{type:"submit",className:"btn"},"Submit Application"),
+            applicationSent ? h("p",{className:"form-success",role:"status"},"Demo application completed. No information was sent.") : null
+          ) : null
         )
       )
     );
@@ -139,7 +152,7 @@
       h("span",{className:"eyebrow"},"About"),
       h("h1",null,"About This Catalog"),
       h("p",null,"This is my Week 13_2 Web Programming project. It has six course pages."),
-      h("p",null,"The course details and instructor names are sample data for this project."),
+      h("p",null,"The course information is sample data for this project."),
       h("div",{className:"actions"},
         h(Link,{className:"btn",to:"/courses"},"View Courses"),
         h(Link,{className:"btn secondary",to:"/"},"Home")
