@@ -146,12 +146,21 @@ var githubURL =
       "week13/focus-file-input.html"
     ];
 
+    homework["13_2"] = [
+      "week13_2/link-vs-anchor.html",
+      "week13_2/url-parameters.html",
+      "week13_2/navigate-replace.html",
+      "week13_2/nested-layout.html",
+      "week13_2/challenge/index.html",
+      "week13_2/portfolio.html"
+    ];
+
     var currentWeek = 2;
     var currentFile = "";
     var viewNumber = 0;
 
     // Display Week 9_2 between Week 9 and Week 10.
-    var weekTabs = [1, 2, 3, 4, 5, 6, 7, 8, 9, "9_2", 10, 11, 12, "12_1", 13];
+    var weekTabs = [1, 2, 3, 4, 5, 6, 7, 8, 9, "9_2", 10, 11, 12, "12_1", 13, "13_2"];
     weekTabs.forEach(function (week) {
       var button = document.createElement("button");
       button.textContent = week === "12_1" ? "Week 12_2" : (Number(week) === 12 ? "week12" : "Week " + week);
@@ -228,7 +237,13 @@ var githubURL =
         "week13/student-profile-editor.html": "Student Profile Editor",
         "week13/course-feedback.html": "Course Feedback",
         "week13/controlled-input.html": "Controlled Search Bar",
-        "week13/focus-file-input.html": "Focus & File Input"
+        "week13/focus-file-input.html": "Focus & File Input",
+        "week13_2/link-vs-anchor.html": "Link vs Anchor",
+        "week13_2/url-parameters.html": "URL Parameters",
+        "week13_2/navigate-replace.html": "Navigate & Replace",
+        "week13_2/nested-layout.html": "Nested Routes & Outlet",
+        "week13_2/challenge/index.html": "React Router Portfolio",
+        "week13_2/portfolio.html": "Personal Portfolio – React Router"
       };
       if (labels[file]) return labels[file];
       var parts = file.split("/");
@@ -460,5 +475,5 @@ var githubURL =
       document.getElementById("previewCodeButton").disabled = true;
     }
 
-    var requestedWeek = /^#week(9_2|12_1|10|11|12|13|[1-9])$/i.exec(window.location.hash);
+    var requestedWeek = /^#week(9_2|12_1|13_2|10|11|12|13|[1-9])$/i.exec(window.location.hash);
     showWeek(requestedWeek ? (requestedWeek[1].includes("_") ? requestedWeek[1] : Number(requestedWeek[1])) : 2);
