@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="title desc">
+<title id="title">Web Programming course illustration</title><desc id="desc">Original illustration for the Web Programming course.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1f4d8d"/><stop offset="1" stop-color="#3b82ce"/></linearGradient><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#ffffff" stroke-opacity=".055" stroke-width="1.5"/></pattern></defs>
+<rect width="640" height="360" rx="16" fill="url(#bg)"/>
+<circle cx="587" cy="325" r="167" fill="#ffffff" fill-opacity=".045"/>
+<circle cx="56" cy="36" r="122" fill="#ffffff" fill-opacity=".055"/>
+<rect width="640" height="360" rx="16" fill="url(#grid)"/>
+<rect x="23" y="22" width="90" height="35" rx="17" fill="#ffffff" fill-opacity=".17" stroke="#ffffff" stroke-opacity=".32"/>
+<text x="43" y="46" font-size="18" font-family="Arial, sans-serif" font-weight="700" letter-spacing="2" fill="#ffffff">CODE</text>
+<g transform="translate(320 72)"><rect x="-187" y="13" width="372" height="218" rx="18" fill="#16345e" stroke="#a4d8ff" stroke-width="10"/><rect x="-170" y="32" width="337" height="179" rx="8" fill="#0b2348"/><g stroke="#7dd3fc" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-79 91-117 125l38 36M73 91l38 34-38 36"/><path d="M17 80-20 178" stroke="#e8f5ff"/></g><path d="M-210 236h421l-26 28h-369Z" fill="#d6eeff"/><rect x="-41" y="237" width="83" height="12" rx="5" fill="#769ad2"/></g><g fill="#c8efff"><circle cx="82" cy="125" r="9"/><circle cx="522" cy="247" r="13"/></g><g stroke="#9ddcff" stroke-width="5" stroke-linecap="round"><path d="M463 105h67M463 123h95M463 141h45"/></g>
+</svg>
