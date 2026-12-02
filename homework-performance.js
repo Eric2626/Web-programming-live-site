@@ -151,7 +151,6 @@ var githubURL =
       "week13_2/url-parameters.html",
       "week13_2/navigate-replace.html",
       "week13_2/nested-layout.html",
-      "week13_2/challenge/index.html",
       "week13_2/portfolio.html"
     ];
 
@@ -242,7 +241,6 @@ var githubURL =
         "week13_2/url-parameters.html": "URL Parameters",
         "week13_2/navigate-replace.html": "Navigate & Replace",
         "week13_2/nested-layout.html": "Nested Routes & Outlet",
-        "week13_2/challenge/index.html": "React Router Portfolio",
         "week13_2/portfolio.html": "Personal Portfolio – React Router"
       };
       if (labels[file]) return labels[file];
