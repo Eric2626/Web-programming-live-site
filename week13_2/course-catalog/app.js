@@ -1,5 +1,5 @@
 /* Course Catalog — Week 13 Friday Video Lecture Practice Challenge.
-   Uses React Router v6, six course records, and separate illustrated SVG images. */
+   Uses React Router v6, six course records, and real course photographs from Unsplash. */
 (function () {
   "use strict";
   const h=React.createElement;
@@ -28,7 +28,7 @@
       h("footer",{className:"footer"},
         h("div",{className:"container"},
           h("span",null,"Eric Munkhtulga Davaasuren · Web Programming"),
-          h("a",{href:"../..//index.html#week13_2".replace("//","/")},"Week 13_2")
+          h("a",{href:"../../index.html#week13_2"},"Week 13_2")
         )
       )
     );
@@ -39,6 +39,7 @@
       h(Link,{to:"/courses/"+course.id,"aria-label":"Details for "+course.title},
         h("img",{src:course.image,alt:course.imageAlt,loading:"lazy",width:640,height:360})
       ),
+      h("a",{className:"photo-credit",href:course.photoPage,target:"_blank",rel:"noopener noreferrer"},"Photo: "+course.photoBy+" / Unsplash"),
       h("div",{className:"course-card-content"},
         h("div",{className:"course-meta"},
           h("span",{className:"tag"},course.category),
@@ -66,7 +67,7 @@
             h(Link,{to:"/about",className:"btn secondary"},"About")
           )
         ),
-        h("img",{src:"images/web-programming.svg",width:640,height:360,alt:"Laptop with web programming code",style:{width:"100%",borderRadius:"12px",aspectRatio:"16 / 9",objectFit:"cover"}})
+        h("img",{src:courses.find(c=>c.id==="web-programming").image,width:640,height:360,alt:"Real photograph of a laptop with programming code",style:{width:"100%",borderRadius:"12px",aspectRatio:"16 / 9",objectFit:"cover"}})
       ),
       h("div",{className:"section-bar"},
         h("h2",null,"My Courses"),
@@ -109,7 +110,10 @@
         h(Link,{to:"/courses",className:"btn secondary"},"← All Courses")
       ),
       h("div",{className:"panel detail"},
-        h("img",{src:course.image,alt:course.imageAlt,width:640,height:360}),
+        h("div",{className:"detail-photo"},
+          h("img",{src:course.image,alt:course.imageAlt,width:640,height:360}),
+          h("a",{className:"photo-credit",href:course.photoPage,target:"_blank",rel:"noopener noreferrer"},"Photo: "+course.photoBy+" / Unsplash")
+        ),
         h("div",null,
           h("span",{className:"eyebrow"},course.category),
           h("h1",null,course.title),
