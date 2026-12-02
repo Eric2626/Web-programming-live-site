@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="title desc">
+<title id="title">Mongolian History course illustration</title><desc id="desc">Original illustration for the Mongolian History course.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#994c37"/><stop offset="1" stop-color="#e6a662"/></linearGradient><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#ffffff" stroke-opacity=".055" stroke-width="1.5"/></pattern></defs>
+<rect width="640" height="360" rx="16" fill="url(#bg)"/>
+<circle cx="587" cy="325" r="167" fill="#ffffff" fill-opacity=".045"/>
+<circle cx="56" cy="36" r="122" fill="#ffffff" fill-opacity=".055"/>
+<rect width="640" height="360" rx="16" fill="url(#grid)"/>
+<rect x="23" y="22" width="120" height="35" rx="17" fill="#ffffff" fill-opacity=".17" stroke="#ffffff" stroke-opacity=".32"/>
+<text x="43" y="46" font-size="18" font-family="Arial, sans-serif" font-weight="700" letter-spacing="2" fill="#ffffff">HISTORY</text>
+<circle cx="480" cy="120" r="64" fill="#fff0b9" opacity=".87"/><path d="M0 256 145 112 244 226 350 151 476 282 640 163v197H0Z" fill="#ffd6a5" opacity=".52"/><path d="M0 282Q138 237 269 278T640 263v97H0Z" fill="#79412f" opacity=".55"/><path d="M0 318Q143 282 319 315T640 300v60H0Z" fill="#502f36" opacity=".65"/><g transform="translate(260 204)"><path d="M-88 79A90 65 0 0 1 88 79L69 112h-139Z" fill="#faecd4" stroke="#85594b" stroke-width="6"/><path d="M-72 77h144" stroke="#a56947" stroke-width="7"/><path d="M-4 38v75M-52 57l52-34 49 34" fill="none" stroke="#8b5b43" stroke-width="6"/><rect x="-19" y="70" width="38" height="43" fill="#b65b3d"/><path d="M0 70v43" stroke="#efd2ab" stroke-width="3"/></g><g transform="translate(468 237)" fill="none" stroke="#3d2426" stroke-width="8" stroke-linecap="round"><path d="M-48 35l44-23 26 8 35-2 15 18"/><path d="M-27 32l-9 43M15 26l2 45M-2 12l5-38M-2-26l18-14"/><path d="M11-23l25-2 13 16"/></g>
+</svg>
