@@ -1,4 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Node.js Server</title><link rel="stylesheet" href="../styles.css"></head><body><main><h1>Node.js Server</h1><section class="panel"><div class="row"><a href="http://localhost:3000/" target="_blank" rel="noopener">GET /</a><a href="http://localhost:3000/time" target="_blank" rel="noopener">GET /time</a><a href="http://localhost:3000/data" target="_blank" rel="noopener">GET /data</a><a href="http://localhost:3000/other" target="_blank" rel="noopener">GET /other</a></div><pre>cd week14_2/node-lab
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Node.js Server</title><link rel="stylesheet" href="../styles.css"></head>
+<body><main><h1>Node.js Server</h1><section class="panel">
+<p id="mode" class="muted"></p>
+<div class="row" id="routes">
+<button type="button" data-route="/">GET /</button>
+<button type="button" data-route="/time">GET /time</button>
+<button type="button" data-route="/data">GET /data</button>
+<button type="button" data-route="/other">GET /other</button>
+</div>
+<div id="response" hidden aria-live="polite"><h2 id="status"></h2><pre id="body"></pre></div>
+<div class="row"><a href="server.js" download>Server Code</a></div>
+<details><summary>Run locally</summary><pre>cd week14_2/node-lab
 npm install
 copy .env.example .env
-npm start</pre><p class="muted">Run the server locally to open the routes.</p><a href="server.js" download>Server Code</a></section></main></body></html>
+npm start</pre><a href="http://localhost:3000/demo/" target="_blank" rel="noopener">Open Local Server</a></details>
+</section></main>
+<script>
+const local = ["localhost","127.0.0.1","::1","[::1]"].includes(location.hostname) && location.pathname.startsWith("/demo/");
+const mode = document.getElementById("mode");
+const response = document.getElementById("response");
+const status = document.getElementById("status");
+const body = document.getElementById("body");
+const buttons = [...document.querySelectorAll("[data-route]")];
+mode.textContent = local ? "Node.js API" : "Browser preview";
+function format(text) {
+  try { return JSON.stringify(JSON.parse(text), null, 2); }
+  catch { return text; }
+}
+async function preview(route) {
+  if (route === "/") return {code:200,label:"OK",text:"Welcome"};
+  if (route === "/time") return {code:200,label:"OK",text:JSON.stringify({time:new Date().toISOString()})};
+  if (route === "/data") {
+    const res = await fetch("data.json",{cache:"no-store"});
+    if (!res.ok) throw Error("Could not load data.json (HTTP " + res.status + ")");
+    return {code:200,label:"OK",text:await res.text()};
+  }
+  return {code:404,label:"Not Found",text:"Not Found"};
+}
+async function request(route) {
+  buttons.forEach(button => button.disabled = true);
+  response.hidden = false;
+  status.textContent = "Loading...";
+  status.className = "";
+  body.textContent = "";
+  try {
+    let result;
+    if (local) {
+      const res = await fetch(route,{cache:"no-store"});
+      result = {code:res.status,label:res.statusText,text:await res.text()};
+    } else {
+      result = await preview(route);
+    }
+    status.textContent = result.code + " " + result.label;
+    status.className = result.code >= 400 ? "error" : "";
+    body.textContent = format(result.text);
+  } catch (err) {
+    status.textContent = "Request failed";
+    status.className = "error";
+    body.textContent = err.message;
+  } finally {
+    buttons.forEach(button => button.disabled = false);
+  }
+}
+buttons.forEach(button => button.addEventListener("click", () => request(button.dataset.route)));
+</script></body></html>
