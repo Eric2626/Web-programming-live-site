@@ -155,12 +155,21 @@ var githubURL =
       "week13_2/portfolio.html"
     ];
 
+    homework["14_1"] = [
+      "week14_1/async-effect.html",
+      "week14_1/post-detail.html",
+      "week14_1/json-parsing.html",
+      "week14_1/response-check.html",
+      "week14_1/repository-explorer.html",
+      "week14_1/portfolio.html"
+    ];
+
     var currentWeek = 2;
     var currentFile = "";
     var viewNumber = 0;
 
     // Display Week 9_2 between Week 9 and Week 10.
-    var weekTabs = [1, 2, 3, 4, 5, 6, 7, 8, 9, "9_2", 10, 11, 12, "12_1", 13, "13_2"];
+    var weekTabs = [1, 2, 3, 4, 5, 6, 7, 8, 9, "9_2", 10, 11, 12, "12_1", 13, "13_2", "14_1"];
     weekTabs.forEach(function (week) {
       var button = document.createElement("button");
       button.textContent = week === "12_1" ? "Week 12_2" : (Number(week) === 12 ? "week12" : "Week " + week);
@@ -243,7 +252,13 @@ var githubURL =
         "week13_2/navigate-replace.html": "Navigate & Replace",
         "week13_2/nested-layout.html": "Nested Routes & Outlet",
         "week13_2/course-catalog/index.html": "Course Catalog",
-        "week13_2/portfolio.html": "Personal Portfolio – React Router"
+        "week13_2/portfolio.html": "Personal Portfolio – React Router",
+        "week14_1/async-effect.html": "Async useEffect",
+        "week14_1/post-detail.html": "Post Detail",
+        "week14_1/json-parsing.html": "JSON Parsing",
+        "week14_1/response-check.html": "Response Check",
+        "week14_1/repository-explorer.html": "GitHub Repository Explorer",
+        "week14_1/portfolio.html": "GitHub-Powered Portfolio"
       };
       if (labels[file]) return labels[file];
       var parts = file.split("/");
@@ -475,5 +490,5 @@ var githubURL =
       document.getElementById("previewCodeButton").disabled = true;
     }
 
-    var requestedWeek = /^#week(9_2|12_1|13_2|10|11|12|13|[1-9])$/i.exec(window.location.hash);
+    var requestedWeek = /^#week(9_2|12_1|13_2|14_1|10|11|12|13|[1-9])$/i.exec(window.location.hash);
     showWeek(requestedWeek ? (requestedWeek[1].includes("_") ? requestedWeek[1] : Number(requestedWeek[1])) : 2);
