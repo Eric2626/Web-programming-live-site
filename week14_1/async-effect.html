@@ -26,7 +26,6 @@ function App(){
   return ()=>controller.abort();
  },[run]);
  return e(React.Fragment,null,e("h1",null,"Async useEffect"),e("section",{className:"panel"},
-  e("p",null,"An async function returns a Promise. useEffect must return nothing or a cleanup function. Use an async function inside the effect instead."),
   e("button",{onClick:()=>setRun(n=>n+1)},"Fetch Post"),
   result&&e("pre",{role:"status"},result)));
 }
