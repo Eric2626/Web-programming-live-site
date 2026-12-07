@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>File List</title><link rel="stylesheet" href="styles.css"></head><body><main><h1>File List</h1><section class="panel"><pre>const fs = require('node:fs/promises');
+const path = require('node:path');
+
+async function listFiles() {
+  const entries = await fs.readdir('.', { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const stat = await fs.stat(path.join('.', entry.name));
+    console.log(entry.name + ': ' + stat.size + ' bytes');
+  }
+}
+
+listFiles().catch(err =&gt; {
+  console.error(err.message);
+  process.exitCode = 1;
+});</pre><pre>node list-files.js</pre><a href="list-files.js" download>Download Script</a></section></main></body></html>
