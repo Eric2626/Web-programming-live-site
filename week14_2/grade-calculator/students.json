@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Minjun",
+    "scores": [
+      85,
+      92,
+      78
+    ]
+  },
+  {
+    "name": "Seoyeon",
+    "scores": [
+      95,
+      88,
+      97
+    ]
+  },
+  {
+    "name": "Eric",
+    "scores": [
+      76,
+      80,
+      73
+    ]
+  },
+  {
+    "name": "Jisoo",
+    "scores": [
+      61,
+      65,
+      70
+    ]
+  },
+  {
+    "name": "Alex",
+    "scores": [
+      48,
+      55,
+      58
+    ]
+  }
+]
