@@ -164,12 +164,22 @@ var githubURL =
       "week14_1/portfolio.html"
     ];
 
+    homework["14_2"] = [
+      "week14_2/read-file.html",
+      "week14_2/module-exports.html",
+      "week14_2/file-list.html",
+      "week14_2/gitignore.html",
+      "week14_2/grade-calculator/index.html",
+      "week14_2/node-lab/index.html",
+      "week14_2/portfolio.html"
+    ];
+
     var currentWeek = 2;
     var currentFile = "";
     var viewNumber = 0;
 
     // Display Week 9_2 between Week 9 and Week 10.
-    var weekTabs = [1, 2, 3, 4, 5, 6, 7, 8, 9, "9_2", 10, 11, 12, "12_1", 13, "13_2", "14_1"];
+    var weekTabs = [1, 2, 3, 4, 5, 6, 7, 8, 9, "9_2", 10, 11, 12, "12_1", 13, "13_2", "14_1", "14_2"];
     weekTabs.forEach(function (week) {
       var button = document.createElement("button");
       button.textContent = week === "12_1" ? "Week 12_2" : (Number(week) === 12 ? "week12" : "Week " + week);
@@ -258,7 +268,14 @@ var githubURL =
         "week14_1/json-parsing.html": "JSON Parsing",
         "week14_1/response-check.html": "Response Check",
         "week14_1/repository-explorer.html": "GitHub Repository Explorer",
-        "week14_1/portfolio.html": "GitHub-Powered Portfolio"
+        "week14_1/portfolio.html": "GitHub-Powered Portfolio",
+        "week14_2/read-file.html": "File Reading",
+        "week14_2/module-exports.html": "CommonJS Exports",
+        "week14_2/file-list.html": "File List",
+        "week14_2/gitignore.html": "Git Ignore",
+        "week14_2/grade-calculator/index.html": "Student Grade Calculator",
+        "week14_2/node-lab/index.html": "Node.js Server",
+        "week14_2/portfolio.html": "Node.js Portfolio"
       };
       if (labels[file]) return labels[file];
       var parts = file.split("/");
@@ -342,6 +359,17 @@ var githubURL =
         codeButton.value = i;
 
         codeButton.onclick = function () {
+          var selected = homework[currentWeek][Number(this.value)];
+          var nodeSources = {
+            "week14_2/file-list.html": "https://github.com/eric2626/Web-programming-live-site/blob/main/week14_2/list-files.js",
+            "week14_2/grade-calculator/index.html": "https://github.com/eric2626/Web-programming-live-site/tree/main/week14_2/grade-calculator",
+            "week14_2/node-lab/index.html": "https://github.com/eric2626/Web-programming-live-site/tree/main/week14_2/node-lab",
+            "week14_2/portfolio.html": "https://github.com/eric2626/Portfolio/tree/main/node"
+          };
+          if (nodeSources[selected]) {
+            window.open(nodeSources[selected], "_blank", "noopener,noreferrer");
+            return;
+          }
           viewCode(Number(this.value));
         };
 
@@ -490,5 +518,5 @@ var githubURL =
       document.getElementById("previewCodeButton").disabled = true;
     }
 
-    var requestedWeek = /^#week(9_2|12_1|13_2|14_1|10|11|12|13|[1-9])$/i.exec(window.location.hash);
+    var requestedWeek = /^#week(9_2|12_1|13_2|14_1|14_2|10|11|12|13|[1-9])$/i.exec(window.location.hash);
     showWeek(requestedWeek ? (requestedWeek[1].includes("_") ? requestedWeek[1] : Number(requestedWeek[1])) : 2);
