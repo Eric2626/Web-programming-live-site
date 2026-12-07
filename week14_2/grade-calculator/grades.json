@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Minjun",
+    "scores": [
+      85,
+      92,
+      78
+    ],
+    "average": 85,
+    "grade": "B"
+  },
+  {
+    "name": "Seoyeon",
+    "scores": [
+      95,
+      88,
+      97
+    ],
+    "average": 93.33,
+    "grade": "A"
+  },
+  {
+    "name": "Eric",
+    "scores": [
+      76,
+      80,
+      73
+    ],
+    "average": 76.33,
+    "grade": "C"
+  },
+  {
+    "name": "Jisoo",
+    "scores": [
+      61,
+      65,
+      70
+    ],
+    "average": 65.33,
+    "grade": "D"
+  },
+  {
+    "name": "Alex",
+    "scores": [
+      48,
+      55,
+      58
+    ],
+    "average": 53.67,
+    "grade": "F"
+  }
+]
